@@ -33,9 +33,9 @@ jobs:
       # 4. Install mdBook and plugins
       - name: Install mdBook
         run: |
-          cargo install mdbook --version 0.5.1 --locked
+          cargo install mdbook --version 0.4.29 --locked
           # cargo install mdbook-last-changed --locked
-          cargo install mdbook-pagetoc --locked
+          cargo install mdbook-pagetoc --version 0.2.0 --locked
 
       # 5. Build static website
       - name: Build mdBook
