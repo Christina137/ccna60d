@@ -1,0 +1,50 @@
+name: Build CCNA60D
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Checkout your fork
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      # # 2. Sync original repository
+      # - name: Sync upstream
+      #   run: |
+      #     git remote add upstream https://github.com/gnu4cn/ccna60d.git
+      #     git fetch upstream
+      #     git merge upstream/main --no-edit
+      #     git push origin main
+
+      # 3. Install Rust
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      # 4. Install mdBook and plugins
+      - name: Install mdBook
+        run: |
+          cargo install mdbook --locked
+          cargo install mdbook-last-changed --locked
+          cargo install mdbook-pagetoc --locked
+
+      # 5. Build static website
+      - name: Build mdBook
+        run: mdbook build
+
+      # 6. Upload build artifacts
+      - name: Upload static files
+        uses: actions/upload-artifact@v4
+        with:
+          name: ccna60d-static
+          path: book/
+          retention-days: 30
