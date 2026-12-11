@@ -42,13 +42,16 @@ jobs:
         run: |
           echo "=== mdBook version ==="
           mdbook --version
-
+      
           echo "=== Installed plugins ==="
           which mdbook-last-changed
           which mdbook-pagetoc
-
+      
           echo "=== Build website ==="
-          RUST_BACKTRACE=1 mdbook build --verbose
+          RUST_BACKTRACE=1 mdbook build
+      
+          echo "=== Generated files ==="
+          ls -lah book/
 
       # 6. Upload build artifacts
       - name: Upload static files
