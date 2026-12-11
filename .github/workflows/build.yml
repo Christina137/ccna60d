@@ -39,7 +39,16 @@ jobs:
 
       # 5. Build static website
       - name: Build mdBook
-        run: mdbook build
+        run: |
+          echo "=== mdBook version ==="
+          mdbook --version
+      
+          echo "=== Installed plugins ==="
+          mdbook-last-changed --version
+          mdbook-pagetoc --version
+      
+          echo "=== Build with verbose logging ==="
+          RUST_BACKTRACE=1 mdbook build --verbose
 
       # 6. Upload build artifacts
       - name: Upload static files
